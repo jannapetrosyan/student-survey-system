@@ -389,16 +389,15 @@ const [showSettingsModal, setShowSettingsModal] = useState(false);
               <button
                 className='send-button'
                 onClick={() => {
-                  // 1) Verify Email
                   if (twoFactorEmail.trim() !== user.email.trim()) {
                     setEmailError(t('settings.notMatch'));
                     return;
                   }
-
-                  // 2) Send EmailJS message
+                 const code = Math.floor(1000 + Math.random() * 9000);
+    
                   const templateParams = {
                     to_email: twoFactorEmail,
-                    message: "Your 2FA code is: 123456",
+                    message: `Your 2FA code is: ${code}`,
                   };
 
                   emailjs
